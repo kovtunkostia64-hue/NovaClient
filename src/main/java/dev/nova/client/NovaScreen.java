@@ -32,7 +32,9 @@ public final class NovaScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Draw a simple dim overlay instead of the vanilla blurred background.
+        // Minecraft 1.21.11 allows the blur pass only once per frame.
+        context.fill(0, 0, width, height, 0x99000000);
         int left = width / 2 - 170;
         int top = height / 2 - 125;
         context.fill(left, top, left + 340, top + 250, PANEL);
