@@ -30,6 +30,8 @@ public final class NovaScreen extends Screen {
 
     public NovaScreen() { super(Text.literal("Nova Client")); }
 
+    public static boolean isEnabled(String name) { return ENABLED.getOrDefault(name, false); }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         // Draw a simple dim overlay instead of the vanilla blurred background.
@@ -63,7 +65,7 @@ public final class NovaScreen extends Screen {
             context.fill(left + 294, y + 7, left + 316, y + 20, toggleColor);
             context.fill(enabled ? left + 306 : left + 296, y + 9, enabled ? left + 314 : left + 304, y + 18, 0xFFFFFFFF);
         }
-        context.drawText(textRenderer, "Click a module to toggle its state", left + 16, top + 224, MUTED, false);
+        context.drawText(textRenderer, "HUD modules are active when switched ON", left + 16, top + 224, MUTED, false);
         context.drawText(textRenderer, "Right Shift", left + 277, top + 224, RED, false);
         super.render(context, mouseX, mouseY, delta);
     }
