@@ -3,6 +3,7 @@ package dev.nova.client;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
@@ -66,7 +67,9 @@ public final class NovaScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
         int left = width / 2 - 170;
         int top = height / 2 - 125;
         for (int i = 0; i < TABS.length; i++) {
@@ -85,7 +88,7 @@ public final class NovaScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override public boolean shouldPause() { return false; }
